@@ -1,6 +1,9 @@
-name           = "eks-platform-dev"
-vpc_cidr       = "10.1.0.0/16"
-nat_gateway_az = "eu-west-2a"
+name                = "eks-platform-dev"
+vpc_cidr            = "10.1.0.0/16"
+nat_gateway_az      = "eu-west-2a"
+cluster_name        = "eks-platform-dev"
+kubernetes_version  = "1.37"
+public_access_cidrs = ["103.7.205.198/32"]
 
 public_subnets = {
   "eu-west-2a" = "10.1.96.0/24"
@@ -13,3 +16,5 @@ private_subnets = {
   "eu-west-2b" = "10.1.32.0/19"
   "eu-west-2c" = "10.1.64.0/19"
 }
+
+
