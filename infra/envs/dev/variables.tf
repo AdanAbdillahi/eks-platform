@@ -29,3 +29,18 @@ variable "nat_gateway_az" {
   type        = string
 }
 
+variable "cluster_name" {
+  description = "Name of the EKS cluster"
+  type        = string
+}
+
+variable "kubernetes_version" {
+  description = "Kubernetes version for the EKS control plane"
+  type        = string
+}
+
+variable "public_access_cidrs" {
+  description = "CIDRs allowed to reach the public API endpoint"
+  type        = list(string)
+}
+
