@@ -1,0 +1,6 @@
+clusterName: eks-platform-dev
+region: eu-west-2
+
+serviceAccount:
+  create: true
+  name: aws-load-balancer-controller   
