@@ -22,3 +22,18 @@ output "cluster_endpoint" {
   description = "URL of the cluster's Kubernetes API server"
   value       = module.eks.cluster_endpoint
 }
+
+output "lb_controller_role_arn" {
+  description = "Pod Identity role ARN for the AWS Load Balancer Controller"
+  value       = module.lb_controller_pod_identity.role_arn
+}
+
+output "external_dns_role_arn" {
+  description = "Pod Identity role ARN for ExternalDNS"
+  value       = module.external_dns_pod_identity.role_arn
+}
+
+output "cert_manager_role_arn" {
+  description = "Pod Identity role ARN for cert-manager"
+  value       = module.cert_manager_pod_identity.role_arn
+}

@@ -3,6 +3,7 @@ resource "aws_eks_addon" "this" {
     "vpc-cni",
     "kube-proxy",
     "coredns",
+    "eks-pod-identity-agent",
   ])
 
   cluster_name = aws_eks_cluster.this.name
