@@ -44,3 +44,13 @@ variable "public_access_cidrs" {
   type        = list(string)
 }
 
+variable "hosted_zone_name" {
+  description = "Existing public Route 53 zone"
+  type        = string
+}
+
+variable "domain" {
+  description = "Subdomain the cluster serves (ExternalDNS and cert-manager are scoped to it)"
+  type        = string
+}
+

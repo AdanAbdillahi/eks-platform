@@ -4,6 +4,8 @@ nat_gateway_az      = "eu-west-2a"
 cluster_name        = "eks-platform-dev"
 kubernetes_version  = "1.37"
 public_access_cidrs = ["103.7.205.198/32"]
+hosted_zone_name    = "adanabdillahi.com"
+domain              = "eks.adanabdillahi.com"
 
 public_subnets = {
   "eu-west-2a" = "10.1.96.0/24"
