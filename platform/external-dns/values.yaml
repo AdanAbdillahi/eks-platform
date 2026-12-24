@@ -1,0 +1,27 @@
+# ExternalDNS: creates Route 53 records for Gateway API HTTPRoutes.
+# AWS access comes from its Pod Identity role (external-dns/external-dns).
+provider:
+  name: aws
+
+env:
+  - name: AWS_DEFAULT_REGION
+    value: eu-west-2
+
+serviceAccount:
+  create: true
+  name: external-dns          # must match the pod identity association
+
+sources:
+  - gateway-httproute         # read hostnames from HTTPRoutes, target from the Gateway's address (the NLB)
+
+domainFilters:
+  - eks.adanabdillahi.com     # never touch anything outside this subdomain
+
+policy: upsert-only           # create/update only; never delete records
+registry: txt                 # TXT records mark which records this cluster owns
+txtOwnerId: eks-platform-dev  # ...and this is the owner ID written into them
+
+extraArgs:
+  - --aws-zone-type=public
+  - --zone-id-filter=Z02906521H4NP7OMCMW5   # only the adanabdillahi.com zone
+  - --aws-zone-match-parent                 # domain filter is a subdomain of the zone; without this the zone is skipped

@@ -1,0 +1,11 @@
+crds:
+  enabled: true        # cert-manager's own CRDs (Certificate, ClusterIssuer...)
+  keep: true           # don't delete them (and every cert) on helm uninstall
+
+serviceAccount:
+  create: true
+  name: cert-manager   # must match the pod identity association
+
+# Check DNS propagation against public resolvers, not cluster DNS
+dns01RecursiveNameservers: "8.8.8.8:53,1.1.1.1:53"
+dns01RecursiveNameserversOnly: true

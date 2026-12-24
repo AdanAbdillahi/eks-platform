@@ -1,0 +1,16 @@
+# Wildcard certificate for everything under eks.adanabdillahi.com.
+# Wildcards can only be issued via DNS-01. Lives in the traefik namespace
+# because the Gateway that uses it is there.
+# Start with letsencrypt-staging; switch to letsencrypt-prod once it works.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: eks-wildcard
+  namespace: traefik
+spec:
+  secretName: eks-wildcard-tls
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-prod
+  dnsNames:
+    - "*.eks.adanabdillahi.com"
