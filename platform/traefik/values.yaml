@@ -1,0 +1,25 @@
+providers:
+  kubernetesGateway:
+    enabled: true          # Traefik implements Gateway API
+  kubernetesIngress:
+    enabled: false         # not using the old Ingress API
+
+gatewayClass:
+  enabled: true            # creates GatewayClass "traefik"
+
+gateway:
+  enabled: true            # creates Gateway "traefik-gateway" in the traefik namespace
+  listeners:
+    web:
+      port: 8000           # Traefik's internal "web" port (NLB :80 -> pod :8000)
+      protocol: HTTP
+      namespacePolicy:
+        from: All          # allow HTTPRoutes from any namespace (whoami will live in its own)
+
+service:
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+    service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: ip
+  spec:
+    type: LoadBalancer
+    loadBalancerClass: service.k8s.aws/nlb   # hand this Service to the AWS LB Controller
