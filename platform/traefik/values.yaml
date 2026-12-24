@@ -15,6 +15,14 @@ gateway:
       protocol: HTTP
       namespacePolicy:
         from: All          # allow HTTPRoutes from any namespace (whoami will live in its own)
+    websecure:
+      port: 8443           # Traefik's internal HTTPS port (NLB :443 -> pod :8443)
+      protocol: HTTPS
+      hostname: "*.eks.adanabdillahi.com"
+      namespacePolicy:
+        from: All
+      certificateRefs:
+        - name: eks-wildcard-tls   # Secret created by cert-manager (platform/cert-manager/certificate.yaml)
 
 service:
   annotations:
